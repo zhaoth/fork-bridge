@@ -2,6 +2,8 @@
 
 在 Orca 的状态栏和右侧面板里查看各工作区的 Git 分支与改动，并一键在 Fork 中打开仓库、Commit 视图和文件历史。
 
+![Fork 集成封面](assets/cover.png)
+
 ## 功能
 
 - 状态栏项「Fork」：显示当前工作区的分支、领先/落后（`↑ahead ↓behind`）和改动数，例如 `main ↑1 ↓2 · 3 改动`；读取失败时显示 `main · 读取失败` 并变黄。点击等同命令「在 Fork 中查看当前改动」。
@@ -18,11 +20,17 @@
   - 工作区与 Worktrees（可收起）：列出所有本地 Git 工作区，逐个提供「Fork」「改动」按钮；远端主机上的或非 Git 的文件夹会被隐藏并计数。
 - 自动刷新：每 15 秒，以及工作区切换、新建、移除时（经 `workspace.*` 事件）。环境变量 `FORK_BRIDGE_INTERVAL_MS` 可调整间隔，`0` 关闭轮询。
 
+## 截图
+
+![侧栏面板](assets/screenshot-panel.png)
+
+![子模块提交与 AI 生成](assets/screenshot-submodule.png)
+
 ## 安装
 
 - Orca 界面：Settings → Plugins → Add plugin → 填入 Git 地址
-  `https://github.com/zhaoth/fork-bridge#v0.3.0`（或最新 tag）。
-- 命令行：`orca plugin install zhaoth/fork-bridge@v0.3.0`。
+  `https://github.com/zhaoth/fork-bridge#v0.3.1`（或最新 tag）。
+- 命令行：`orca plugin install zhaoth/fork-bridge@v0.3.1`。
 - 插件目录页：<https://orca.dev/plugins/zhaoth/fork-bridge>（收录后可直接在插件目录中搜索「Fork 集成」）。
 
 本插件是 `trusted-worker`（运行自己的代码、调用本机 `git`、`fork_cli` 和 AI 后端），安装时需要批准一次；权限为 `workspace:read` 与 `settings:own`（AI Key 等设置只保存在本机 Orca 设置中）。

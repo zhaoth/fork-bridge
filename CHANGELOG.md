@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 — 2026-12-29
+
+- Added plugin page images: `assets/icon.png` (512×512), `assets/cover.png` (1600×1000), and two screenshots (`assets/screenshot-panel.png`, `assets/screenshot-submodule.png`) wired into `icon`, `cover` and `screenshots` in `orca-plugin.json` and shown in the README.
+- Added `showcase` and `showcase-submodule` check scenarios with sample data for rendering the panel screenshots.
+
 ## 0.3.0 — 2026-12-29
 
 - Redesigned the sidebar panel in the style of Qoder CN's Git manager: repo header (branch badge with `*` when dirty, ahead/behind badges, path, icon buttons to open in Fork / changes view / refresh), commit box with a full-width green submit button, changes list, submodule cards and workspace list; removed the recent-commits "图形" section.
