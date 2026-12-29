@@ -1,0 +1,117 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "fork-bridge",
+  "name": "Fork 集成",
+  "version": "0.3.0",
+  "description": "在状态栏和侧栏查看各工作区的分支与改动，展示子模块，主仓库与子模块分别提交，提交信息可 AI 生成，一键在 Fork 中打开仓库、Commit 视图和文件历史。",
+  "author": {
+    "name": "zhaoth",
+    "url": "https://github.com/zhaoth"
+  },
+  "repository": "https://github.com/zhaoth/fork-bridge",
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "fork-bridge",
+        "title": "Fork",
+        "icon": "branch",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "commands": [
+      {
+        "id": "fork-bridge.open",
+        "title": "Fork：在 Fork 中打开当前工作区",
+        "when": "workspace"
+      },
+      {
+        "id": "fork-bridge.changes",
+        "title": "Fork：在 Fork 中查看当前改动",
+        "when": "workspace"
+      },
+      {
+        "id": "fork-bridge.refresh",
+        "title": "Fork：刷新 Git 状态"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "fork-bridge.changes",
+        "key": "Mod+Alt+G",
+        "when": "workspace"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "fork",
+        "icon": "branch",
+        "text": "Fork",
+        "tone": "neutral",
+        "tooltip": "Fork 集成",
+        "command": "fork-bridge.changes"
+      }
+    ],
+    "settings": [
+      {
+        "key": "forkCliPath",
+        "title": "Fork CLI 路径",
+        "description": "留空时自动查找 /Applications/Fork.app/Contents/Resources/fork_cli（以及 ~/Applications 下的 Fork.app）。",
+        "type": "string",
+        "default": "",
+        "placeholder": "/Applications/Fork.app/Contents/Resources/fork_cli"
+      },
+      {
+        "key": "aiApiKey",
+        "title": "AI API Key",
+        "description": "AI 生成提交信息用的 OpenAI 兼容接口 Key（如 DashScope、DeepSeek、OpenAI）。留空时先找本地 qoderclicn CLI，再找环境变量 FORK_BRIDGE_AI_API_KEY / DEEPSEEK_API_KEY / OPENAI_API_KEY。只保存在本机 Orca 设置中。",
+        "type": "string",
+        "default": "",
+        "placeholder": "sk-..."
+      },
+      {
+        "key": "aiBaseUrl",
+        "title": "AI 接口地址",
+        "description": "OpenAI 兼容 Base URL。留空时按接口自动选择：DashScope（https://dashscope.aliyuncs.com/compatible-mode/v1）、DeepSeek、OpenAI。",
+        "type": "string",
+        "default": "",
+        "placeholder": "https://dashscope.aliyuncs.com/compatible-mode/v1"
+      },
+      {
+        "key": "aiModel",
+        "title": "AI 模型",
+        "description": "留空时按接口选默认模型：DashScope 用 qwen-plus，DeepSeek 用 deepseek-chat，OpenAI 用 gpt-4o-mini。",
+        "type": "string",
+        "default": "",
+        "placeholder": "qwen-plus"
+      }
+    ],
+    "events": [
+      {
+        "on": "workspace.changed"
+      },
+      {
+        "on": "workspace.created"
+      },
+      {
+        "on": "workspace.removed"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "settings:own"
+    }
+  ]
+}
