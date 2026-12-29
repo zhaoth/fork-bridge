@@ -3,8 +3,8 @@
   "manifestVersion": 2,
   "id": "fork-bridge",
   "name": "Fork 集成",
-  "version": "0.3.1",
-  "description": "在状态栏和侧栏查看各工作区的分支与改动，展示子模块，主仓库与子模块分别提交，提交信息可 AI 生成，一键在 Fork 中打开仓库、Commit 视图和文件历史。",
+  "version": "0.3.2",
+  "description": "在 Orca 状态栏和侧栏查看各工作区的分支与改动，展示子模块，主仓库与子模块分别提交，提交信息可 AI 生成，一键在 Fork 中打开仓库、Commit 视图和文件历史。 / Shows each workspace's branch and changes in Orca's status bar and sidebar, lists submodules, commits the main repo and submodules separately, generates commit messages with AI, and opens repos, Commit views and file history in Fork.",
   "author": {
     "name": "zhaoth",
     "url": "https://github.com/zhaoth"
